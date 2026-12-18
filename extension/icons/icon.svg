@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#F5F7FB" />
+      <stop offset="100%" stop-color="#E8EEF6" />
+    </linearGradient>
+    <linearGradient id="glyph" x1="30" y1="26" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="52%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#007AFF" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)" stroke="#CBD5E1" stroke-opacity="0.7" stroke-width="2" />
+  <circle cx="52" cy="54" r="21" stroke="url(#glyph)" stroke-width="10" />
+  <circle cx="52" cy="54" r="6" fill="url(#glyph)" />
+  <path d="M68 70L95 97M84 86L93 77" stroke="url(#glyph)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 100" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="128" y1="75" x2="374" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47DCBE" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#45EAB9" stop-opacity=".4"/>
+      <stop offset=".72" stop-color="#9EFFE0" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#49EAC3" stop-opacity=".55"/>
+    </linearGradient>
+    <path id="curve" d="M80 130C184 140 187 12 274 62S355 43 417 12"/>
+    <g id="strand">
+      <use href="#curve"/>
+      <use href="#curve" transform="rotate(-1.9 272 92)"/>
+      <use href="#curve" transform="rotate(-3.8 272 92)"/>
+      <use href="#curve" transform="rotate(-5.7 272 92)"/>
+    </g>
+    <g id="ribbon" stroke="url(#ink)" stroke-width=".8">
+      <use href="#strand"/>
+      <use href="#strand" transform="rotate(-7.6 272 92)"/>
+      <use href="#strand" transform="rotate(-15.2 272 92)"/>
+      <use href="#strand" transform="rotate(-22.8 272 92)"/>
+      <use href="#strand" transform="rotate(-30.4 272 92)"/>
+      <use href="#strand" transform="rotate(-26 272 92)"/>
+    </g>
+  </defs>
+  <use href="#ribbon" transform="translate(12 8) rotate(18 272 92)" opacity=".85"/>
+  <use href="#ribbon" transform="translate(36 8) rotate(-21 272 92)" opacity=".34"/>
+</svg>

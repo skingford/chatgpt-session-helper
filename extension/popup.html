@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT Session Helper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-bar">
+      <div class="brand-group">
+        <svg class="brand" viewBox="0 0 32 32" aria-hidden="true">
+          <path id="petal" d="M12.75 12.75V7.34a3.65 3.65 0 0 1 7.3 0" />
+          <use href="#petal" transform="rotate(45 16 16)" />
+          <use href="#petal" transform="rotate(90 16 16)" />
+          <use href="#petal" transform="rotate(135 16 16)" />
+          <use href="#petal" transform="rotate(180 16 16)" />
+          <use href="#petal" transform="rotate(225 16 16)" />
+          <use href="#petal" transform="rotate(270 16 16)" />
+          <use href="#petal" transform="rotate(315 16 16)" />
+        </svg>
+        <h1>Session Helper</h1>
+      </div>
+      <button id="themeBtn" type="button" class="icon-btn" title="切换主题" aria-label="切换主题">
+        <svg id="themeIcon" viewBox="0 0 20 20" aria-hidden="true"></svg>
+      </button>
+    </header>
+
+    <div class="content">
+      <section id="statusCard" class="status" data-state="loading" aria-label="ChatGPT 登录状态">
+        <div class="status-copy">
+          <div class="status-head">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div id="statusAccount" class="status-title">正在读取登录状态…</div>
+          </div>
+          <div class="status-line" role="status">
+            <span id="statusBadgeText" class="state">检测中</span>
+            <span id="statusMeta"></span>
+          </div>
+        </div>
+        <div class="status-actions">
+          <button id="refreshBtn" type="button" class="text-btn">刷新</button>
+          <button id="logoutBtn" type="button" class="text-btn danger" disabled>清除</button>
+        </div>
+      </section>
+
+      <nav class="segmented" role="tablist" aria-label="会话操作">
+        <button id="tabImport" type="button" role="tab" aria-selected="true" aria-controls="panelImport">导入</button>
+        <button id="tabExport" type="button" role="tab" aria-selected="false" aria-controls="panelExport" tabindex="-1">导出</button>
+      </nav>
+
+      <main>
+        <section id="panelImport" class="panel" role="tabpanel" aria-labelledby="tabImport">
+          <div class="field">
+            <div class="field-header">
+              <label for="sessionInput">会话数据</label>
+              <div class="field-actions">
+                <button id="clearInputBtn" type="button" class="text-btn">清空</button>
+                <label class="btn file-btn">
+                  选择 JSON
+                  <input id="fileInput" aria-label="选择 JSON 文件" type="file" accept=".json,application/json,text/plain" />
+                </label>
+              </div>
+            </div>
+            <textarea id="sessionInput" rows="5" spellcheck="false"
+              placeholder="粘贴 Session JSON、Cookie JSON 或 sessionToken"></textarea>
+          </div>
+
+          <div id="previewBox" class="preview hidden"></div>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title">同步设备标识 (oai-did)</span>
+              <span id="syncDeviceIdHint" class="toggle-hint">仅当会话数据包含设备 ID 时写入</span>
+            </span>
+            <input id="syncDeviceId" type="checkbox" role="switch" aria-describedby="syncDeviceIdHint" checked />
+          </label>
+
+          <div id="importAlert" class="alert hidden" role="status"></div>
+          <button id="loginBtn" type="button" class="primary" disabled>
+            <span id="loginBtnLabel">写入 Cookie 并打开 ChatGPT</span>
+          </button>
+        </section>
+
+        <section id="panelExport" class="panel hidden" role="tabpanel" aria-labelledby="tabExport">
+          <div class="field">
+            <div class="field-header">
+              <label for="exportOutput">当前会话 JSON</label>
+              <div class="field-actions">
+                <button id="fetchExportBtn" type="button" class="text-btn">重新读取</button>
+                <button id="copyExportBtn" type="button" class="btn" disabled>复制</button>
+              </div>
+            </div>
+            <textarea id="exportOutput" rows="9" readonly spellcheck="false"
+              placeholder="尚未读取。登录 ChatGPT 后点击「重新读取」"></textarea>
+          </div>
+          <div id="exportAlert" class="alert hidden" role="status"></div>
+          <button id="downloadExportBtn" type="button" class="primary" disabled>下载 JSON 文件</button>
+        </section>
+      </main>
+    </div>
+
+    <footer>会话数据含登录凭证，请勿分享给他人</footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
